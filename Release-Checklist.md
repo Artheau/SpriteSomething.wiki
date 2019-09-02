@@ -6,6 +6,10 @@
 
 1. `app_resources/meta/manifests/app_version.txt` needs to have the major and minor version of this release. The Travis Build ID number will be appended as part of the deployment process.
 
+### Update Console usage
+
+1. `SpriteSomething.spec` includes whether or not to have the app run with a console window. If we're concerned that stuff might break and need more-in-depth debugging information, make sure `console=True`, else make sure `console=False`.
+
 ### Update Documentation
 
 1. Each folder off of the root needs a `README.md` that describes what goes on in there. Not all files/directories need to be described.
