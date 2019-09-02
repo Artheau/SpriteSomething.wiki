@@ -27,11 +27,12 @@
 ### Deployment
 
 1. After preparing release on `stable`, push to `master`
+    * Make sure that `stable` passes all of the unit tests before pushing to `master`!
     * Pushing to `master` will:
   	  * Produce a drafted GitHub Release
   	  * Push an update to the GitHub Pages server
 
-1. Once the GitHub Release is finished (all binaries uploaded):
+2. Once the GitHub Release is finished (all binaries uploaded):
     * Publish the GitHub Release
   	* Click on the hyperlink to navigate to `RELEASENOTES.md`
   	* Copy/paste the contents of `RELEASENOTES.md` into the body of the Release
