@@ -1,0 +1,285 @@
+When making a new sprite, you will need to consider your palette—the colors used by the game to display your sprite.
+
+==Overview==
+Samus has 3 armor palettes of 15 colors each: one for each suit.
+
+<img src="https://github.com/miketrethewey/M3PNG/wiki/images/Making%20a%20palette/Palette%20map.png" />
+
+Each palette has 15 sprite colors. When Samus obtains a suit upgrade, the game looks for the appropriate new palette and loads it into VRAM. As such, every color corresponds to exactly 1 other color in each mail palette. For example, the yellow at index <code>9</code> will always become the orange at index <code>9</code> when Samus wears the Varia Suit; and it will become the purple when she wears the Gravity Suit. This applies to all 15 colors.
+
+Below the suit colors is the Death Animation palette.
+
+Below the death colors is the Crystal Flash palette. SpriteSomething applies bugfixes to Samus to allow for more colors in this animation.
+
+Below the CF colors is the File Select palette to render Samus's head next to each save file, as well as the missile cursor and the border around the text "SAMUS DATA".
+
+The bottom row of the palette block has the color of the visor during usage of the X-Ray Scope and also the colors for the ship.
+
+==Default Color Descriptions==
+When making a sprite, you have the ability to customize the different palettes that are used to render the player sprite.  In most cases, it does not matter the order in which you place colors into your palette, with the main exceptions being:
+Colors P3/V3/G3: These are classically used to color the visor.  When the player walks through a door, most of the player sprite goes dark except for this color, and during the door transition this color will temporarily be replaced by color P3 (for this reason you may want to set P3/V3/G3 to be the same color). When the player is using the x-ray scope or is in a dark room, these colors will be replaced with an effect that rapidly cycles between colors X0, X1, and X2.
+Colors S0/S1/S2: These colors must be the ship's body, the ship's window, and the ship's underlighting, respectively.  Shading is applied programmatically.
+Colors C0-C5: These colors are used for the bubble during crystal flash, and the colors rapidly exchange places to create the pulsating effect of the bubble.  In repeated fashion, colors C9-CD become CA-CE, and CE becomes C9.  CAUTION: Be very careful with this palette not to create strong flashing effects that may negatively affect certain viewers.
+{|
+! Code !! Segment
+|-
+! <code>X</code> || X-Ray/Darkness
+|-
+! <code>P</code> || Power Suit
+|-
+! <code>V</code> || Varia Suit
+|-
+! <code>G</code> || Gravity Suit
+|-
+! <code>F</code> || File Select screen
+|-
+! <code>S</code> || Ship
+|-
+! <code>D</code> || Death
+|-
+! <code>C</code> || Crystal Flash
+|}
+{|
+! Color !! Label !! What it controls
+|-
+! <code>X0</code>
+| X-Ray (Dark)
+| Darkest frame of Visor while using X-Ray Scope and in darkened rooms
+|-
+! <code>X1</code>
+| X-Ray (Normal)
+| Midlevel frame of Visor while using X-Ray Scope and in darkened rooms
+|-
+! <code>X2</code>
+| X-Ray (Bright)
+| Brightest frame of Visor while using X-Ray Scope and in darkened rooms
+|-
+! <code>[P|V|G] 0</code>
+| Suit Lining (Dark)
+| Darkest parts of her suit that aren't metal and are in between the seams, her midsection is primarily this material
+|-
+! <code>[P|V|G] 1</code>
+| Body (Bright)
+| Brightest shine of the main segments of her armor
+|-
+! <code>[P|V|G] 2</code>
+| Outline
+| Used for shading and borders
+|-
+! <code>[P|V|G] 3</code>
+| Visor
+| Normal color of her visor. Also used for sparks in Screw Attack and when loading into the game.
+|-
+! <code>[P|V|G] 4</code>
+| Metal (Dark)
+| Darkest portion of arm cannon & bottom shoulder bands
+|-
+! <code>[P|V|G] 5</code>
+| Glint/Sparkle/Shine
+| Shiniest parts of the body and the sparkle on morph ball
+|-
+! <code>[P|V|G] 6</code>
+| Metal (Brightest)
+| Brightest portion of arm cannon & bottom shoulder bands
+|-
+! <code>[P|V|G] 7</code>
+| Metal (Bright)
+| Midlevel portion of arm cannon & bottom shoulder bands
+|-
+! <code>[P|V|G] 8</code>
+| Head (Brightest)
+| Brightest portion of her helmet
+|-
+! <code>[P|V|G] 9</code>
+| Body (Normal)
+| Midlevel of the main segments of her armor
+|-
+! <code>[P|V|G] A</code>
+| Body (Dark)
+| Darkest of the main segments of her armor
+|-
+! <code>[P|V|G] B</code>
+| Suit Lining (Normal)
+| Lightest parts of her suit that aren't metal and are in between the seams, her midsection is primarily this material
+|-
+! <code>[P|V|G] C</code>
+| Metal (Darkest)
+| Darkest portion of arm cannon & bottom shoulder bands
+|-
+! <code>[P|V|G] D</code>
+| Head (Bright)
+| Brightest portion of her helmet
+|-
+! <code>[P|V|G] E</code>
+| Head (Normal)
+| Normal portion of her helmet
+|-
+! <code>F0</code>
+| Visor (Bright)
+| Brightest portion of her visor
+|-
+! <code>F1</code>
+| Visor (Normal)
+| Midlevel portion of her visor
+|-
+! <code>F2</code>
+| Visor (Dark)
+| Darkest portion of her visor
+|-
+! <code>F3</code>
+| Grey (Bright)
+| Bright grey bits on Samus' helmet & missiles & long segments of border frames
+|-
+! <code>F4</code>
+| Grey (Normal)
+| Midlevel grey bits on Samus' helmet & missiles & main border of border frames
+|-
+! <code>F5</code>
+| Grey (Dark)
+| Dark grey bits on Samus' helmet & missiles & corners of border frames
+|-
+! <code>F6</code>
+| Grey (Shadows)
+| Shadowy bits of the grey bits on Samus' helmet & missiles & border frames
+|-
+! <code>F7</code>
+| Illumination
+| White-lit missile light exterior & some bits on her helmet (helmet pixels may be a bug?)
+|-
+! <code>F8</code>
+| Visor (Dark)
+| Darkest portion of her visor
+|-
+! <code>F9</code>
+| Helmet (Brightest)
+| Brightest portion of her helmet
+|-
+! <code>FA</code>
+| Helmet (Bright)
+| Bright portion of her helmet & red-lit missile light interior
+|-
+! <code>FB</code>
+| Helmet (Normal)
+| Midlevel portion of her helmet & red-lit missile light exterior
+|-
+! <code>FC</code>
+| Helmet (Dark)
+| Dark portion of her helmet & red-unlit missile light interior
+|-
+! <code>FD</code>
+| Helmet (Darkest)
+| Darkest portion of her helmet & red-unlit missile light exterior & dark bits of her visor
+|-
+! <code>FE</code>
+| Grey (Brightest)
+| Brightest grey bits on Samus' helmet & missiles & inner corner of border frames
+|-
+! <code>FF</code>
+| Outline
+| Outliney bits of her visor casing and such
+|-
+! <code>S0</code>
+| Ship Body
+| This color will be used as the base color for the body of her ship. Shading will be programmatically applied.
+|-
+! <code>S1</code>
+| Ship Window
+| This color will be used as the base color for the window of her ship. Shading will be programmatically applied.
+|-
+! <code>S2</code>
+| Ship Thrusters
+| This color will be used as the base color for the thrusters of her ship. Shading will be programmatically applied.
+|-
+! <code>D0</code>
+| Hair (Lightest)
+| 
+|-
+! <code>D1</code>
+| Hair (Light)
+| 
+|-
+! <code>D2</code>
+| Hair (Dark)
+| 
+|-
+! <code>D3</code>
+| Hair (Darkest)
+| 
+|-
+! <code>D4</code>
+| White
+| Unused in the classic sprite
+|-
+! <code>D5</code>
+| Skin (Lightest)
+| Primarily found on her shoulders and legs
+|-
+! <code>D6</code>
+| Skin (Light)
+| Primarily found on her chest and legs
+|-
+! <code>D7</code>
+| Skin (Dark)
+| Primarily found in her abdominal area and limbs far from the camera
+|-
+! <code>D8</code>
+| Skin (Darker)
+| Primarily found as outlines on the near limbs
+|-
+! <code>D9</code>
+| Skin (Darkest)
+| Primarily found as outlines on the far limbs
+|-
+! <code>DA</code>
+| Light Grey
+| Unused in the classic sprite
+|-
+! <code>DB</code>
+| Less-Light Grey
+| Unused in the classic sprite
+|-
+! <code>DC</code>
+| Bikini (Light)
+| 
+|-
+! <code>DD</code>
+| Bikini (Normal)
+| 
+|-
+! <code>DE</code>
+| Bikini (Dark)
+| 
+|-
+! <code>C9</code>
+| Outer Flash
+| 
+|-
+! <code>CA</code>
+| Second Ring
+|
+|-
+! <code>CB</code>
+| Third Ring
+|
+|-
+! <code>CC</code>
+| Fourth Ring
+|
+|-
+! <code>CD</code>
+| Fifth Ring
+|
+|-
+! <code>CE</code>
+| Center
+|
+|}
+
+==5:5:5==
+The color palettes in Super Metroid allot 15 bits to each color, or 5 bits for each of red, green, and blue. This is in contrast to the 24-bit true color that most image editors default to. While HEX color coordinates can range from 0 to 255, the SNES 5:5:5 colors range from 0 to 31. This is equivalent to rounding each number down to the nearest multiple of 8. For example, if you had the color <code>rgb(153,80,68)</code> in your palette, it will be changed to <code>rgb(152,80,64)</code> at some point in the process. These numbers always round down.
+
+==Exporting==
+Tools have no way to tell how you want your sprite palette to work, so they must be provided with instructions on what to do. This can either be from a palette file created in another application, or from the image itself.
+
+<!-- * For example palettes for specific tools, see the [https://github.com/fatmanspanda/PNGto4BPP/tree/master/examples/palettes PNGto4BPP repository's examples/palettes folder]. * For documentation of the format used for extracting a palette, see [[8x8 block palette format|this article]].
+-->
