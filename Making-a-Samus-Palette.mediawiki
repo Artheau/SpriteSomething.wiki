@@ -3,7 +3,7 @@ When making a new sprite, you will need to consider your palette—the colors us
 ==Overview==
 Samus has 3 armor palettes of 15 colors each: one for each suit.
 
-<img src="https://github.com/miketrethewey/M3PNG/wiki/images/Making%20a%20palette/Palette%20map.png" />
+<img src="https://github.com/Artheau/SpriteSomething/wiki/images/Making%20a%20palette/Palette%20map.png" />
 
 Each palette has 15 sprite colors. When Samus obtains a suit upgrade, the game looks for the appropriate new palette and loads it into VRAM. As such, every color corresponds to exactly 1 other color in each mail palette. For example, the yellow at index <code>9</code> will always become the orange at index <code>9</code> when Samus wears the Varia Suit; and it will become the purple when she wears the Gravity Suit. This applies to all 15 colors.
 
@@ -192,19 +192,19 @@ Colors C0-C5: These colors are used for the bubble during crystal flash, and the
 |-
 ! <code>D0</code>
 | Hair (Lightest)
-| 
+|
 |-
 ! <code>D1</code>
 | Hair (Light)
-| 
+|
 |-
 ! <code>D2</code>
 | Hair (Dark)
-| 
+|
 |-
 ! <code>D3</code>
 | Hair (Darkest)
-| 
+|
 |-
 ! <code>D4</code>
 | White
@@ -240,19 +240,19 @@ Colors C0-C5: These colors are used for the bubble during crystal flash, and the
 |-
 ! <code>DC</code>
 | Bikini (Light)
-| 
+|
 |-
 ! <code>DD</code>
 | Bikini (Normal)
-| 
+|
 |-
 ! <code>DE</code>
 | Bikini (Dark)
-| 
+|
 |-
 ! <code>C9</code>
 | Outer Flash
-| 
+|
 |-
 ! <code>CA</code>
 | Second Ring
