@@ -16,6 +16,9 @@
 
 ## Sprite Expansion:
 ```
+- GBC
+  - Oracles of Ages & Seasons
+    - Link
 - NES
   - Dragon Warrior
     - Loto-3
